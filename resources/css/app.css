@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+[x-cloak] {
+    display: none !important;
+}
+
+@layer components {
+    .sh-main {
+        @apply mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8;
+        padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+    }
+
+    .sh-page-head {
+        @apply mb-6 flex flex-col gap-4 sm:mb-8 md:flex-row md:items-end md:justify-between;
+    }
+
+    .sh-narrow {
+        @apply mx-auto w-full max-w-2xl;
+    }
+
+    .sh-narrow-md {
+        @apply mx-auto w-full max-w-3xl;
+    }
+
+    .sh-narrow-lg {
+        @apply mx-auto w-full max-w-4xl;
+    }
+
+    .sh-page-title {
+        @apply text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl;
+    }
+
+    .sh-page-subtitle {
+        @apply mt-1 max-w-prose text-sm leading-relaxed text-slate-600;
+    }
+
+    .sh-bleed-sm {
+        @apply -mx-4 sm:mx-0;
+    }
+
+    .sh-card {
+        @apply rounded-xl border border-slate-200/80 bg-white shadow-sm ring-1 ring-slate-900/5;
+    }
+
+    .sh-btn-primary {
+        @apply inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:w-auto;
+    }
+
+    .sh-btn-secondary {
+        @apply inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:w-auto;
+    }
+
+    .sh-dashboard-hero {
+        background: linear-gradient(135deg, #312e81 0%, #4338ca 45%, #4f46e5 100%);
+        box-shadow:
+            0 1px 2px rgb(15 23 42 / 0.06),
+            0 12px 40px -12px rgb(67 56 202 / 0.45);
+    }
+
+    .sh-btn-on-dark.sh-btn-primary {
+        @apply w-full bg-white text-indigo-900 shadow-md hover:bg-indigo-50 focus:ring-white sm:w-auto;
+    }
+
+    .sh-btn-on-dark.sh-btn-secondary {
+        @apply w-full border-white/30 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 focus:ring-white sm:w-auto;
+    }
+
+    .sh-btn-ghost-on-dark {
+        @apply inline-flex items-center justify-center rounded-lg px-5 py-2.5 text-sm font-semibold text-indigo-100 underline-offset-4 transition hover:bg-white/10 hover:text-white hover:underline focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-indigo-700;
+    }
+
+    .sh-stat-card {
+        @apply sh-card flex gap-4 p-5 transition hover:border-slate-300/80 sm:p-6;
+    }
+
+    .sh-stat-card__icon {
+        @apply flex h-11 w-11 shrink-0 items-center justify-center rounded-xl;
+    }
+
+    .sh-stat-card__icon--indigo {
+        @apply bg-indigo-50 text-indigo-600;
+    }
+
+    .sh-stat-card__icon--violet {
+        @apply bg-violet-50 text-violet-600;
+    }
+
+    .sh-stat-card__icon--emerald {
+        @apply bg-emerald-50 text-emerald-600;
+    }
+
+    .sh-toast-enter {
+        transition: opacity 280ms ease, transform 280ms ease;
+    }
+
+    .sh-toast-enter-start,
+    .sh-toast-leave-end {
+        opacity: 0;
+        transform: translateY(-0.75rem) scale(0.98);
+    }
+
+    .sh-toast-enter-end,
+    .sh-toast-leave-start {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    .sh-toast-leave {
+        transition: opacity 220ms ease, transform 220ms ease;
+    }
+
+    .sh-login-brand {
+        background: linear-gradient(145deg, #1e1b4b 0%, #312e81 40%, #4f46e5 100%);
+    }
+
+    .sh-login-card {
+        @apply rounded-2xl border border-slate-200/80 bg-white p-8 shadow-xl shadow-slate-900/5 ring-1 ring-slate-900/5;
+    }
+
+    .sh-login-demo-chip {
+        @apply inline-flex flex-col items-start rounded-lg border border-white/80 bg-white px-3 py-2 text-left text-xs font-semibold text-slate-800 shadow-sm transition hover:border-indigo-200 hover:bg-indigo-50/50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-1;
+    }
+}

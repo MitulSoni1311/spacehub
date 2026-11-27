@@ -1,0 +1,27 @@
+# Install: pip install pre-commit && pre-commit install
+# Run all hooks: pre-commit run --all-files
+
+default_install_hook_types: [pre-commit]
+
+repos:
+  - repo: local
+    hooks:
+      - id: pint
+        name: Laravel Pint
+        entry: php vendor/bin/pint --test
+        language: system
+        files: \.php$
+        pass_filenames: false
+
+      - id: phpstan
+        name: Larastan (PHPStan)
+        entry: php vendor/bin/phpstan analyse --memory-limit=512M --no-progress
+        language: system
+        files: ^app/
+        pass_filenames: false
+
+      - id: pest
+        name: Pest tests
+        entry: php artisan test
+        language: system
+        pass_filenames: false
