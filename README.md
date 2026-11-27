@@ -287,6 +287,8 @@ pre-commit run --all-files
 
 Requires `php` on PATH when hooks run.
 
+**Commit message hook:** after clone, run `.\scripts\install-git-hooks.ps1` so local commits never keep unwanted `Co-authored-by` trailers.
+
 ---
 
 ## Demo users
