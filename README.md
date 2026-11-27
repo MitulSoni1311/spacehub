@@ -289,6 +289,16 @@ Requires `php` on PATH when hooks run.
 
 **Commit message hook:** after clone, run `.\scripts\install-git-hooks.ps1` so local commits never keep unwanted `Co-authored-by` trailers.
 
+### Optional SQL import
+
+`database/spacehub.sql` is a MariaDB/MySQL dump (schema + seeded demo data). Import after creating an empty database:
+
+```bash
+mysql -u root -p spacehub < database/spacehub.sql
+```
+
+Prefer migrations: `php artisan migrate --seed`.
+
 ---
 
 ## Demo users
