@@ -17,7 +17,10 @@ Internal meeting-room booking for a co-working reception desk: rooms, same-day b
 7. [Demo users](#demo-users)
 8. [Repository layout](#repository-layout)
 9. [Troubleshooting](#troubleshooting)
-10. [Further reading](#further-reading)
+10. [Assumptions and trade-offs](#assumptions-and-trade-offs)
+11. [Future improvements](#future-improvements)
+12. [AI tools used](#ai-tools-used)
+13. [Further reading](#further-reading)
 
 ---
 
@@ -348,6 +351,46 @@ Business rules and acceptance criteria: **`MASTER_IMPLEMENTATION_BRIEF.md`**.
 | Fresh Docker DB | `docker compose down -v` then `docker compose up --build` |
 
 **Security:** Passwords in `docker-compose.yml` and demo users are for **local review only**.
+
+---
+
+## Assumptions and trade-offs
+
+| Topic | Decision |
+|-------|----------|
+| **Timezone** | `APP_TIMEZONE` (default **UTC** in `.env.example`). Operating hours 08:00–20:00 are evaluated in that zone. |
+| **Same-day bookings** | Start and end must fall on the **same calendar day**; cross-midnight slots are rejected. |
+| **Overlap model** | Half-open intervals `[start, end)` — adjacent back-to-back slots in one room are allowed. |
+| **Cancellation** | Soft delete via `status` (`confirmed` / `cancelled`); cancelled rows stay for history but do not block availability. |
+| **Concurrency** | `BookingService` uses a transaction, `lockForUpdate()` on the room row, then re-checks overlap before insert. This serializes concurrent creates per room; not a distributed lock. |
+| **Architecture** | Single Laravel monolith (Blade + server validation) instead of a separate SPA API — smaller surface, easier CSRF and form flows for an internal tool. |
+| **Roles** | Session login; **admin** has full access; **staff** sees only screens granted under **Roles & permissions**. Cancel is admin by default; staff needs `bookings.cancel`. |
+| **Attendee count** | Optional on create; **required** for availability search (`people`) to filter by capacity. |
+| **Demo data** | `SPACEHUB_SEED_DEMO_BOOKINGS` controls optional sample bookings (on in Docker Compose). |
+| **Local vs Docker** | Reviewers should use **Docker** (`docker compose up --build`). Local XAMPP/MySQL path is documented for development. |
+
+---
+
+## Future improvements
+
+With more time, the next items would be:
+
+- **Edit / reschedule** an existing booking without cancel + recreate.
+- **Stronger concurrency proof** — parallel HTTP test on MySQL (e.g. Paratest) for same-room double-book attempts.
+- **Booking audit trail** — who cancelled and when (beyond `cancelled_at`).
+- **General recurrence** — configurable RRULE instead of fixed “weekly × 4”.
+- **Production hardening** — non-root container user, stricter CSP, `APP_DEBUG=false` template for deployment.
+- **Email / calendar** notifications for members (out of scope for the take-home prototype).
+
+---
+
+## AI tools used
+
+AI-assisted coding tools (IDE assistants and documentation helpers) were used during development to speed up scaffolding, tests, Docker wiring, and README drafting.
+
+**How they were used:** exploring Laravel patterns, generating initial Blade/Tailwind layout, Pest examples, and static-analysis fixes.
+
+**Author responsibility:** All code was reviewed manually. Booking rules, overlap logic, transactions, and test expectations were verified with **`composer quality`** (Pint, PHPStan, Pest). Design decisions and the ability to explain every file remain with the developer — ready for the live walkthrough in the interview.
 
 ---
 
