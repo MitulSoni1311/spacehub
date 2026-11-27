@@ -349,12 +349,6 @@ Business rules and acceptance criteria: **`MASTER_IMPLEMENTATION_BRIEF.md`**.
 
 ---
 
-## AI assistance
-
-AI-assisted tools (including Cursor) helped with scaffolding, implementation, tests, and documentation. Automated checks: **`composer quality`**.
-
----
-
 ## License
 
 MIT (Laravel application skeleton). Submission for employer review.
